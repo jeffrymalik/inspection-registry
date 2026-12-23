@@ -209,7 +209,7 @@ Seluruh kode yang dihasilkan telah diperiksa, disesuaikan, dan diuji kembali men
 
 | Komponen | Versi |
 |---|---|
-| Node.js / npm | Log di `bukti/minggu-10/`: v22.24.0 / 10.9.9. Komputer sendiri: [ISI] |
+| Node.js / npm | v22.23.4 / 10.9.9 |
 | Hardhat | 3.21.1 |
 | Solidity | Compiler 0.8.34, `pragma ^0.8.24` |
 | OpenZeppelin Contracts | 5.4.0 |
@@ -350,28 +350,11 @@ Challenge C (resubmission dengan versi) tetap tersimpan di V1. Jika diintegrasik
 - `resubmit` memakai `VENDOR_ROLE`, status REJECTED, dan hanya untuk vendor pembuat record.
 - `currentVersion` dan `evidenceHistory` dipertahankan, sehingga hash lama tidak tertimpa. Setiap perubahan mengirim `StatusChanged` beserta actor-nya.
 
-## 11. Demonstrasi Remix VM
-
-Kode: `remix/InspectionRegistryV2_Remix.sol`. A = admin, B = vendor, C = regulator, D = stranger.
-
-| Langkah | Aksi | Expected | Hasil dan screenshot |
-|---|---|---|---|
-| 1 | D submit ID_1 | Ditolak, record tetap NONE | [ISI] |
-| 2 | B submit ID_1 | SUBMITTED, dua event | [ISI] |
-| 3 | B approve ID_1 | Ditolak, record tetap | [ISI] |
-| 4 | C revoke ID_1 dengan REASON | InvalidStatus(APPROVED, SUBMITTED) | [ISI] |
-| 5 | C approve ID_1 | APPROVED, event 1 ke 2 | [ISI] |
-| 6 | C revoke ID_1 dengan ZERO | EmptyReason, tetap APPROVED | [ISI] |
-| 7 | C revoke ID_1 dengan REASON | REVOKED, dua event | [ISI] |
-| 8 | B submit lagi ID_1 | InvalidStatus, bukti lama tetap | [ISI] |
-| 9 | A revokeRole vendor milik B | hasRole false, record tetap ada | [ISI] |
-| 10 | B submit ID_2 | Ditolak | [ISI] |
-
-## 12. Refleksi
+## 11. Refleksi
 
 Pada V1, saya berasumsi semua address boleh memanggil `submit()`. Di V2 asumsi itu berubah: hanya pemegang `VENDOR_ROLE` yang boleh mengirim inspeksi, dan admin harus mendaftarkannya terlebih dahulu. Perubahan individual saya menambahkan aturan bahwa pembuat record tidak boleh menyetujui record-nya sendiri. Test `testDualRoleCannotApproveOwnRecord` menunjukkan alasannya. Ketika baris pemeriksaan `SelfApproval` dihapus dari `approve()`, hanya test itu yang gagal, sedangkan seluruh suite acuan tetap lulus. Artinya, pemeriksaan role saja tidak cukup jika satu address memegang dua role. Saya juga belajar bahwa test negatif harus memeriksa isi error, bukan hanya memastikan panggilan gagal. Risiko yang belum teratasi adalah satu orang dapat memakai dua address berbeda, sehingga ia masih bisa menyetujui inspeksinya sendiri. Admin tunggal juga dapat memberi role kepada siapa saja.
 
-## 13. Deklarasi penggunaan AI
+## 12. Deklarasi penggunaan AI
 Dalam pengerjaan praktikum ini, AI generatif (Claude) digunakan sebagai alat bantu untuk memahami konsep kontrol akses pada Solidity, membantu penyusunan kode smart contract V2 dan perubahan individual, membuat unit test, menjalankan mutation check, serta menyusun dokumentasi proyek dan draf refleksi.
 
 Seluruh kode yang dihasilkan telah diperiksa dan diuji kembali di komputer sendiri menggunakan Hardhat 3 dengan hasil 34 passing, untuk memastikan fungsionalitasnya berjalan sesuai dengan ketentuan praktikum.
