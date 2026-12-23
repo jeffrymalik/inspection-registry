@@ -1,0 +1,70 @@
+$ npx hardhat test solidity
+
+Compiled 2 Solidity files with solc 0.8.34 (evm target: osaka)
+
+Running Solidity tests
+
+  contracts/InspectionRegistry.t.sol:InspectionRegistryTest
+    ✔ testVersionHistoryPreserved()
+    ✔ testSubmitThenApprove()
+    ✔ testResubmitWithoutRejectionReverts()
+    ✔ testResubmitCreatesNewVersion()
+    ✔ testRejectInspection()
+    ✔ testOtherVendorCannotResubmit()
+    ✔ testNonRegulatorCannotReject()
+    ✔ testNonRegulatorCannotApprove()
+    ✔ testDuplicateSubmissionReverts()
+    ✔ testApproveUnknownReverts()
+
+  contracts/InspectionRegistryV2.t.sol:InspectionRegistryV2Test
+    ✔ testVendorCannotGrantItselfRegulatorRole()
+    ✔ testVendorCannotApprove()
+    ✔ testUnregisteredVendorCannotSubmit()
+    ✔ testUnauthorizedCallLeavesNoContractLogs()
+    ✔ testSubmitStoresRecord()
+    ✔ testRevokedVendorCannotSubmitNewRecord()
+    ✔ testRevokedRecordCannotBeApprovedAgain()
+    ✔ testRevokeBeforeApprovalReverts()
+    ✔ testOtherRegulatorCanApproveDualRoleRecord()
+    ✔ testHappyPathThroughRevoke()
+    ✔ testEmptyReasonLeavesApprovedRecordUnchanged()
+    ✔ testEmptyIdReverts()
+    ✔ testEmptyEvidenceReverts()
+    ✔ testDuplicateCannotOverwriteRecord()
+    ✔ testDualRoleCannotApproveOwnRecord()
+    ✔ testDualRoleCanApproveRecordOfOtherVendor()
+    ✔ testApproveUnknownRevertsWithExactError()
+    ✔ testApprovalEmitsExactAuditEvent()
+    ✔ testAdminCanReplaceRegulator()
+
+  contracts/InspectionRegistryWeek11.t.sol:InspectionRegistryWeek11Test
+    ✔ testUnauthorizedBeforeStateValidation()
+    ✔ testSameTimestampDoesNotImplyWrongOrder()
+    ✔ testRevokeAuditEventAndReason()
+    ✔ testFuzzTwoRecordsRemainIndependent(bytes32,bytes32) (runs: 256)
+    ✔ testFuzzDuplicateCannotChangeEvidence(bytes32) (runs: 256)
+    ✔ testConstructorRejectsZeroRegulator()
+    ✔ testConstructorRejectsZeroAdmin()
+    ✔ testAllTwelveStateOperationPairs()
+
+  contracts/Counter.t.sol:CounterTest
+    ✔ test_InitialValue()
+    ✔ test_IncByZero()
+    ✔ testFuzz_Inc(uint8) (runs: 256)
+
+  contracts/InspectionRegistryMockWeek11.t.sol:InspectionRegistryMockWeek11Test
+    ✔ testMockRevokedRejected()
+    ✔ testMockDependencyFailurePropagates()
+    ✔ testMockApprovedAccepted()
+    1) testGateAgainstRealRegistry()
+
+
+  43 passing
+  1 failing
+
+  1) InspectionRegistryMockWeek11Test#testGateAgainstRealRegistry()
+    Error: reverted with custom error 'SelfApproval("0x9ec798a2793d04fcf1816ae631b89c65f9063fd801a9b90c6ec50895e265d4f3", "0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496")'
+      at InspectionRegistryV2.approve (contracts/InspectionRegistryV2.sol:69)
+      at InspectionRegistryMockWeek11Test.testGateAgainstRealRegistry (contracts/InspectionRegistryMockWeek11.t.sol:116)
+
+

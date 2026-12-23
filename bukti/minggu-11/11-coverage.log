@@ -1,0 +1,82 @@
+$ npx hardhat test solidity --coverage
+
+Compiled 9 Solidity files with solc 0.8.34 (evm target: osaka)
+
+Running Solidity tests
+
+  contracts/InspectionRegistry.t.sol:InspectionRegistryTest
+    ✔ testVersionHistoryPreserved()
+    ✔ testSubmitThenApprove()
+    ✔ testResubmitWithoutRejectionReverts()
+    ✔ testResubmitCreatesNewVersion()
+    ✔ testRejectInspection()
+    ✔ testOtherVendorCannotResubmit()
+    ✔ testNonRegulatorCannotReject()
+    ✔ testNonRegulatorCannotApprove()
+    ✔ testDuplicateSubmissionReverts()
+    ✔ testApproveUnknownReverts()
+
+  contracts/InspectionRegistryV2.t.sol:InspectionRegistryV2Test
+    ✔ testVendorCannotGrantItselfRegulatorRole()
+    ✔ testVendorCannotApprove()
+    ✔ testUnregisteredVendorCannotSubmit()
+    ✔ testUnauthorizedCallLeavesNoContractLogs()
+    ✔ testSubmitStoresRecord()
+    ✔ testRevokedVendorCannotSubmitNewRecord()
+    ✔ testRevokedRecordCannotBeApprovedAgain()
+    ✔ testRevokeBeforeApprovalReverts()
+    ✔ testOtherRegulatorCanApproveDualRoleRecord()
+    ✔ testHappyPathThroughRevoke()
+    ✔ testEmptyReasonLeavesApprovedRecordUnchanged()
+    ✔ testEmptyIdReverts()
+    ✔ testEmptyEvidenceReverts()
+    ✔ testDuplicateCannotOverwriteRecord()
+    ✔ testDualRoleCannotApproveOwnRecord()
+    ✔ testDualRoleCanApproveRecordOfOtherVendor()
+    ✔ testApproveUnknownRevertsWithExactError()
+    ✔ testApprovalEmitsExactAuditEvent()
+    ✔ testAdminCanReplaceRegulator()
+
+  contracts/Counter.t.sol:CounterTest
+    ✔ test_InitialValue()
+    ✔ test_IncByZero()
+    ✔ testFuzz_Inc(uint8) (runs: 256)
+
+  contracts/InspectionRegistryIndividualWeek11.t.sol:InspectionRegistryIndividualWeek11Test
+    ✔ testVendorCannotRevokeApprovedInspection()
+
+  contracts/InspectionRegistryMockWeek11.t.sol:InspectionRegistryMockWeek11Test
+    ✔ testMockRevokedRejected()
+    ✔ testMockDependencyFailurePropagates()
+    ✔ testMockApprovedAccepted()
+    ✔ testGateAgainstRealRegistry()
+
+  contracts/InspectionRegistryWeek11.t.sol:InspectionRegistryWeek11Test
+    ✔ testUnauthorizedBeforeStateValidation()
+    ✔ testSameTimestampDoesNotImplyWrongOrder()
+    ✔ testRevokeAuditEventAndReason()
+    ✔ testFuzzTwoRecordsRemainIndependent(bytes32,bytes32) (runs: 256)
+    ✔ testFuzzDuplicateCannotChangeEvidence(bytes32) (runs: 256)
+    ✔ testConstructorRejectsZeroRegulator()
+    ✔ testConstructorRejectsZeroAdmin()
+    ✔ testAllTwelveStateOperationPairs()
+
+
+  45 passing
+Saved html report to coverage/html
+╔═════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                         Coverage Report                                         ║
+╚═════════════════════════════════════════════════════════════════════════════════════════════════╝
+╔═════════════════════════════════════════════════════════════════════════════════════════════════╗
+║ File Coverage                                                                                   ║
+╟────────────────────────────────────┬────────┬─────────────┬─────────────────────────────────────╢
+║ File Path                          │ Line % │ Statement % │ Uncovered Lines                     ║
+╟────────────────────────────────────┼────────┼─────────────┼─────────────────────────────────────╢
+║ contracts/Counter.sol              │ 60.00  │ 60.00       │ 16-17                               ║
+║ contracts/InspectionRegistry.sol   │ 80.43  │ 79.25       │ 57, 88, 90, 92, 94-95, 97, 106, 116 ║
+║ contracts/InspectionRegistryV2.sol │ 100.00 │ 100.00      │ -                                   ║
+╟────────────────────────────────────┼────────┼─────────────┼─────────────────────────────────────╢
+║ Total                              │ 86.25  │ 85.06       │                                     ║
+╚════════════════════════════════════╧════════╧═════════════╧═════════════════════════════════════╝
+
+
