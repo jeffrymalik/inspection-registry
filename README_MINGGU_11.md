@@ -10,7 +10,7 @@
 | Repository | https://github.com/jeffrymalik/inspection-registry |
 | Branch | `praktikum/minggu-11` |
 | Commit baseline (minggu 10) | `cf5f0a4` |
-| Commit final | [ISI: ID commit final] |
+| Commit final | `5e45237` |
 
 ## 2. Versi
 
