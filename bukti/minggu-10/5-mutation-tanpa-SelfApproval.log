@@ -1,0 +1,58 @@
+Perubahan sementara pada fungsi approve:
+- if (record.vendor == msg.sender) revert SelfApproval(id, msg.sender);
++ (baris dihapus)
+
+$ npx hardhat test solidity
+
+Compiled 2 Solidity files with solc 0.8.34 (evm target: osaka)
+
+Running Solidity tests
+
+  contracts/InspectionRegistry.t.sol:InspectionRegistryTest
+    ✔ testVersionHistoryPreserved()
+    ✔ testSubmitThenApprove()
+    ✔ testResubmitWithoutRejectionReverts()
+    ✔ testResubmitCreatesNewVersion()
+    ✔ testRejectInspection()
+    ✔ testOtherVendorCannotResubmit()
+    ✔ testNonRegulatorCannotReject()
+    ✔ testNonRegulatorCannotApprove()
+    ✔ testDuplicateSubmissionReverts()
+    ✔ testApproveUnknownReverts()
+
+  contracts/Counter.t.sol:CounterTest
+    ✔ test_InitialValue()
+    ✔ test_IncByZero()
+    ✔ testFuzz_Inc(uint8) (runs: 256)
+
+  contracts/InspectionRegistryV2.t.sol:InspectionRegistryV2Test
+    ✔ testVendorCannotGrantItselfRegulatorRole()
+    ✔ testVendorCannotApprove()
+    ✔ testUnregisteredVendorCannotSubmit()
+    ✔ testUnauthorizedCallLeavesNoContractLogs()
+    ✔ testSubmitStoresRecord()
+    ✔ testRevokedVendorCannotSubmitNewRecord()
+    ✔ testRevokedRecordCannotBeApprovedAgain()
+    ✔ testRevokeBeforeApprovalReverts()
+    ✔ testOtherRegulatorCanApproveDualRoleRecord()
+    ✔ testHappyPathThroughRevoke()
+    ✔ testEmptyReasonLeavesApprovedRecordUnchanged()
+    ✔ testEmptyIdReverts()
+    ✔ testEmptyEvidenceReverts()
+    ✔ testDuplicateCannotOverwriteRecord()
+    1) testDualRoleCannotApproveOwnRecord()
+    ✔ testDualRoleCanApproveRecordOfOtherVendor()
+    ✔ testApproveUnknownRevertsWithExactError()
+    ✔ testApprovalEmitsExactAuditEvent()
+    ✔ testAdminCanReplaceRegulator()
+
+
+  31 passing
+  1 failing
+
+  1) InspectionRegistryV2Test#testDualRoleCannotApproveOwnRecord()
+    Error: call should revert
+      at InspectionRegistryV2Test._expectError (contracts/InspectionRegistryV2.t.sol:60)
+      at InspectionRegistryV2Test.testDualRoleCannotApproveOwnRecord (contracts/InspectionRegistryV2.t.sol:319)
+
+

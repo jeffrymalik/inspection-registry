@@ -1,0 +1,50 @@
+$ npx hardhat test
+
+Compiled 2 Solidity files with solc 0.8.34 (evm target: osaka)
+
+Running Solidity tests
+
+  contracts/InspectionRegistry.t.sol:InspectionRegistryTest
+    ✔ testVersionHistoryPreserved()
+    ✔ testSubmitThenApprove()
+    ✔ testResubmitWithoutRejectionReverts()
+    ✔ testResubmitCreatesNewVersion()
+    ✔ testRejectInspection()
+    ✔ testOtherVendorCannotResubmit()
+    ✔ testNonRegulatorCannotReject()
+    ✔ testNonRegulatorCannotApprove()
+    ✔ testDuplicateSubmissionReverts()
+    ✔ testApproveUnknownReverts()
+
+  contracts/InspectionRegistryV2.t.sol:InspectionRegistryV2Test
+    ✔ testVendorCannotGrantItselfRegulatorRole()
+    ✔ testVendorCannotApprove()
+    ✔ testUnregisteredVendorCannotSubmit()
+    ✔ testUnauthorizedCallLeavesNoContractLogs()
+    ✔ testSubmitStoresRecord()
+    ✔ testRevokedVendorCannotSubmitNewRecord()
+    ✔ testRevokedRecordCannotBeApprovedAgain()
+    ✔ testRevokeBeforeApprovalReverts()
+    ✔ testHappyPathThroughRevoke()
+    ✔ testEmptyReasonLeavesApprovedRecordUnchanged()
+    ✔ testEmptyIdReverts()
+    ✔ testEmptyEvidenceReverts()
+    ✔ testDuplicateCannotOverwriteRecord()
+    ✔ testApproveUnknownRevertsWithExactError()
+    ✔ testApprovalEmitsExactAuditEvent()
+    ✔ testAdminCanReplaceRegulator()
+
+  contracts/Counter.t.sol:CounterTest
+    ✔ test_InitialValue()
+    ✔ test_IncByZero()
+    ✔ testFuzz_Inc(uint8) (runs: 256)
+
+Running node:test tests
+
+  Counter
+    ✔ Should emit the Increment event when calling the inc() function
+    ✔ The sum of the Increment events should match the current value
+
+
+31 passing (29 solidity, 2 nodejs)
+

@@ -1,0 +1,70 @@
+Perubahan sementara pada fungsi approve:
+- function approve(bytes32 id) external onlyRole(REGULATOR_ROLE) atStatus(id, Status.SUBMITTED) {
++ function approve(bytes32 id) external atStatus(id, Status.SUBMITTED) {
+
+$ npx hardhat test solidity
+
+Compiled 2 Solidity files with solc 0.8.34 (evm target: osaka)
+
+Running Solidity tests
+
+  contracts/InspectionRegistry.t.sol:InspectionRegistryTest
+    ✔ testVersionHistoryPreserved()
+    ✔ testSubmitThenApprove()
+    ✔ testResubmitWithoutRejectionReverts()
+    ✔ testResubmitCreatesNewVersion()
+    ✔ testRejectInspection()
+    ✔ testOtherVendorCannotResubmit()
+    ✔ testNonRegulatorCannotReject()
+    ✔ testNonRegulatorCannotApprove()
+    ✔ testDuplicateSubmissionReverts()
+    ✔ testApproveUnknownReverts()
+
+  contracts/Counter.t.sol:CounterTest
+    ✔ test_InitialValue()
+    ✔ test_IncByZero()
+    ✔ testFuzz_Inc(uint8) (runs: 256)
+
+  contracts/InspectionRegistryV2.t.sol:InspectionRegistryV2Test
+    ✔ testVendorCannotGrantItselfRegulatorRole()
+    1) testVendorCannotApprove()
+    ✔ testUnregisteredVendorCannotSubmit()
+    2) testUnauthorizedCallLeavesNoContractLogs()
+    ✔ testSubmitStoresRecord()
+    ✔ testRevokedVendorCannotSubmitNewRecord()
+    ✔ testRevokedRecordCannotBeApprovedAgain()
+    ✔ testRevokeBeforeApprovalReverts()
+    ✔ testOtherRegulatorCanApproveDualRoleRecord()
+    ✔ testHappyPathThroughRevoke()
+    ✔ testEmptyReasonLeavesApprovedRecordUnchanged()
+    ✔ testEmptyIdReverts()
+    ✔ testEmptyEvidenceReverts()
+    ✔ testDuplicateCannotOverwriteRecord()
+    ✔ testDualRoleCannotApproveOwnRecord()
+    ✔ testDualRoleCanApproveRecordOfOtherVendor()
+    ✔ testApproveUnknownRevertsWithExactError()
+    ✔ testApprovalEmitsExactAuditEvent()
+    3) testAdminCanReplaceRegulator()
+
+
+  29 passing
+  3 failing
+
+  1) InspectionRegistryV2Test#testVendorCannotApprove()
+    Error: wrong error data
+      at InspectionRegistryV2Test._expectError (contracts/InspectionRegistryV2.t.sol:61)
+      at InspectionRegistryV2Test.testVendorCannotApprove (contracts/InspectionRegistryV2.t.sol:116)
+
+
+  2) InspectionRegistryV2Test#testUnauthorizedCallLeavesNoContractLogs()
+    Error: wrong error data
+      at InspectionRegistryV2Test._expectError (contracts/InspectionRegistryV2.t.sol:61)
+      at InspectionRegistryV2Test.testUnauthorizedCallLeavesNoContractLogs (contracts/InspectionRegistryV2.t.sol:292)
+
+
+  3) InspectionRegistryV2Test#testAdminCanReplaceRegulator()
+    Error: call should revert
+      at InspectionRegistryV2Test._expectError (contracts/InspectionRegistryV2.t.sol:60)
+      at InspectionRegistryV2Test.testAdminCanReplaceRegulator (contracts/InspectionRegistryV2.t.sol:258)
+
+
