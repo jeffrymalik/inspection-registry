@@ -139,10 +139,10 @@ Kontrak V2 sudah benar sejak awal, sehingga tidak ada perubahan pada kode produk
 
 | Keterangan | Isi |
 |---|---|
-| Reviewer | [ISI: nama dan NIM reviewer] |
-| Temuan | [ISI: temuan reviewer] |
-| Respons | [ISI: tanggapan] |
-| Test tambahan | [ISI: test yang dibuat dari temuan] |
+| Reviewer | Dimas Wahyu Saputra (2413000012) |
+| Temuan | Perlu dipastikan `approve()` dan `revoke()` hanya dapat dijalankan oleh regulator yang memiliki hak akses. |
+| Respons | Modifier `onlyRole` pada kedua fungsi dipertahankan. Untuk `approve()`, aksesnya sudah diuji `testVendorCannotApprove` dari minggu 10. Untuk `revoke()` belum ada, jadi ditambahkan test baru. |
+| Test tambahan | `testVendorCannotRevokeApprovedInspection` |
 
 ## 10. Refleksi
 
