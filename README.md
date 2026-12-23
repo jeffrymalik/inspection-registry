@@ -203,7 +203,7 @@ Seluruh kode yang dihasilkan telah diperiksa, disesuaikan, dan diuji kembali men
 | Repository | https://github.com/jeffrymalik/inspection-registry |
 | Branch | `praktikum/minggu-10` |
 | Commit baseline | `341eba7` |
-| Commit final | [ISI: ID commit final] |
+| Commit final | `72e35e3` |
 
 ## 2. Versi
 
